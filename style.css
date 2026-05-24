@@ -1,0 +1,405 @@
+/* ==========================================================================
+   BAGIAN DESAIN (CSS) - TEMA CYBER GARAGE PORSCHE ULTRA INTERAKTIF
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --porsche-red: #E4002B;       /* Guards Red */
+    --porsche-silver: #A6A9AA;    /* GT Silver Metallic */
+    --black-carbon: #08090a;      /* Ultra Dark Satin */
+    --card-bg: rgba(15, 16, 18, 0.85); /* Semi-transparent Cyber Box */
+    --neon-glow: rgba(228, 0, 43, 0.4);
+    --white: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--black-carbon);
+    /* BACKGROUND GAMBAR UTAMA WEBSITE */
+    background-image: linear-gradient(rgba(8, 9, 10, 0.88), rgba(8, 9, 10, 0.93)), url('https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=1920'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Overlay Tambahan untuk Efek Kedalaman Pencahayaan */
+.cyber-bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 80% 20%, rgba(228, 0, 43, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Struktur Pengaturan Transisi Halaman Murni CSS */
+.page {
+    display: none; 
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    width: 100%;
+    z-index: 1;
+}
+
+#pembuka {
+    display: flex;
+}
+
+body:has(.page:target:not(#pembuka)) #pembuka {
+    display: none;
+}
+
+.page:target {
+    display: flex !important;
+    animation: supercarLaunch 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes supercarLaunch {
+    from { opacity: 0; transform: scale(0.95) translateY(40px); filter: blur(4px); }
+    to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+/* ==========================================================================
+   HALAMAN UTAMA / HERO OPENING
+   ========================================================================== */
+.hero-content {
+    text-align: center;
+    max-width: 750px;
+    width: 100%;
+    padding: 40px;
+    background: rgba(15, 16, 18, 0.6);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: rgba(228, 0, 43, 0.1);
+    color: var(--porsche-red);
+    border: 1px solid var(--porsche-red);
+    border-radius: 50px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    font-size: 3.8rem;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.hero-content h1 span {
+    color: var(--white);
+    text-shadow: 0 0 20px var(--neon-glow);
+    border-bottom: 4px solid var(--porsche-red);
+    padding-bottom: 5px;
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    color: var(--porsche-silver);
+    margin: 30px auto 45px auto;
+    max-width: 600px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* ==========================================================================
+   WADAH CERITA INTERAKTIF (3D PERSPECTIVE STYLE)
+   ========================================================================== */
+.story-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 50px;
+    border-radius: 12px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7);
+    max-width: 750px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    transform: perspective(1000px);
+    transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+/* Garis Laser Merah yang Menyala di Bagian Atas Kartu */
+.card-glow-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--porsche-red), transparent);
+}
+
+/* Efek Angkat dan Bayangan Merah saat Kartu Didekati */
+.story-card:hover {
+    transform: perspective(1000px) rotateX(1deg) rotateY(0.5deg) translateY(-5px);
+    box-shadow: 0 50px 90px rgba(0, 0, 0, 0.8), 0 0 30px rgba(228, 0, 43, 0.15);
+    border-color: rgba(228, 0, 43, 0.3);
+}
+
+.story-card h2 {
+    font-size: 2rem;
+    margin-bottom: 35px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+/* FRAME FOTO */
+.photo-wrapper {
+    width: 100%;
+    height: 460px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 35px;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+
+.story-card:hover .photo-wrapper img {
+    transform: scale(1.04);
+    filter: grayscale(0%);
+}
+
+/* BOX BACAAN TEXT HIGHLIGHT */
+.text-highlight-box {
+    background: rgba(25, 27, 30, 0.4);
+    border-left: 4px solid rgba(166, 169, 170, 0.2);
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    border-radius: 0 8px 8px 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-highlight-box:hover {
+    background: rgba(228, 0, 43, 0.05);
+    border-left-color: var(--porsche-red);
+    transform: translateX(8px);
+    box-shadow: -10px 0 20px rgba(228, 0, 43, 0.05);
+}
+
+.text-highlight-box p {
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    text-align: justify;
+    transition: color 0.3s ease;
+}
+
+.text-highlight-box:hover p {
+    color: var(--white);
+}
+
+/* Khusus Teks Puisi */
+.poem-box {
+    border-left: none;
+    border-right: 4px solid rgba(166, 169, 170, 0.2);
+    border-radius: 8px 0 0 8px;
+}
+.poem-box:hover {
+    border-right-color: var(--porsche-red);
+    border-left-color: transparent;
+    transform: translateX(-8px);
+}
+.poem-box p {
+    text-align: center;
+    font-style: italic;
+}
+
+/* BACKGROUND DEKORASI MOBIL */
+.porsche-image-bg {
+    position: absolute;
+    bottom: -30px;
+    right: -40px;
+    width: 320px;
+    height: auto;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 1;
+    filter: grayscale(100%);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+}
+
+.story-card:hover .porsche-image-bg {
+    transform: translateX(-40px) scale(1.08);
+    opacity: 0.12;
+}
+
+/* BOX QUOTES AKHIR */
+.highlight-box {
+    background: linear-gradient(90deg, rgba(228, 0, 43, 0.08), transparent);
+    border-left: 4px solid var(--porsche-red);
+    padding: 25px;
+    margin: 40px 0 20px 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    text-align: center;
+    border-radius: 0 8px 8px 0;
+    box-shadow: inset 10px 0 20px rgba(228, 0, 43, 0.05);
+}
+
+/* ==========================================================================
+   TOMBOL DAN NAVIGASI
+   ========================================================================== */
+.navigation-box {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 45px;
+    gap: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 40px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 4px;
+    text-align: center;
+}
+
+.btn-primary { 
+    background-color: var(--porsche-red); 
+    border: 1px solid var(--porsche-red);
+}
+.btn-primary:hover {
+    background-color: var(--white);
+    border-color: var(--white);
+    color: var(--black-carbon);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(228, 0, 43, 0.3);
+}
+
+.btn-glow {
+    box-shadow: 0 0 20px var(--neon-glow);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--porsche-silver);
+}
+.btn-secondary:hover {
+    border-color: var(--white);
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.02);
+    transform: translateY(-4px);
+}
+
+.btn-center { margin: 0 auto; }
+
+/* FOOTER */
+.site-footer {
+    text-align: center;
+    padding: 30px 0;
+    font-size: 12px;
+    color: #555;
+    font-family: sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: auto;
+}
+.site-footer span {
+    color: #888;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   MEDIA QUERY RESPONSIVE DEVICE
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll; /* Menghemat performa rendering di HP */
+    }
+
+    .page {
+        padding: 40px 15px;
+    }
+
+    .hero-content {
+        padding: 30px 20px;
+    }
+
+    .hero-content h1 { 
+        font-size: 2.4rem; 
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .story-card { 
+        padding: 30px 20px; 
+    }
+
+    .story-card h2 { 
+        font-size: 1.5rem; 
+    }
+
+    .photo-wrapper { 
+        height: 300px; 
+    }
+    
+    .text-highlight-box p {
+        font-size: 0.98rem;
+        text-align: left;
+    }
+
+    .porsche-image-bg { 
+        width: 180px; 
+    }
+
+    .navigation-box { 
+        flex-direction: column-reverse; 
+        gap: 15px; 
+    }
+
+    .btn {
+        width: 100%; 
+        padding: 14px 20px;
+    }
+}
